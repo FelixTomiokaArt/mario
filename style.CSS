@@ -1,0 +1,84 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background: linear-gradient(#87CEEB, #E0F6FF);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  .board {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    border: 3px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(to top, #67C26F, #A2E29A);
+  }
+  
+  .pipe {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 80px;
+    animation: pipe-animation 2s infinite linear;
+  }
+  
+  @keyframes pipe-animation {
+    from { right: -80px; }
+    to { right: 100%; }
+  }
+  
+  .mario {
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+    width: 150px;
+  }
+  
+  .jump {
+    animation: jump 500ms ease-out;
+  }
+  
+  @keyframes jump {
+    0% { bottom: 0; }
+    50% { bottom: 180px; }
+    100% { bottom: 0; }
+  }
+  
+  .clouds {
+    position: absolute;
+    top: 50px;
+    width: 200px;
+    animation: clouds-animation 15s infinite linear;
+  }
+  
+  @keyframes clouds-animation {
+    from { right: -200px; }
+    to { right: 100%; }
+  }
+  
+  #restart-btn {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffcc00;
+    cursor: pointer;
+  }
+  
+  #restart-btn:hover {
+    background-color: #ffdd44;
+  }
